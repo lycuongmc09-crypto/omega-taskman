@@ -9,6 +9,20 @@ global inp uchar 65536
 global argb uchar 4096
 global numb uchar 4096
 global addb uchar 4096
+global gmode ulong 8
+global gtgt ulong 8
+global gtotal ulong 8
+global gndata ulong 8
+global gi ulong 8
+global gstart ulong 8
+global gj ulong 8
+global gk ulong 8
+global gid ulong 8
+global gsp ulong 8
+global gdone ulong 8
+global gdch uchar 1
+global gc uchar 1
+global galen long 8
 fn emit_num n ulong to void
 buf = new uchar 24 0
 pos = ulong 24
@@ -31,183 +45,183 @@ ret
 end
 end
 fn main to int
-mode = uint 0
-tgt = ulong 0
-total = ulong 0
-alen = long 0
+gmode = uint 0
+gtgt = ulong 0
+gtotal = ulong 0
+galen = long 0
 if gt argcnt 1
-alen = argread 1 argb 0 4096
-if lt alen 0
+galen = argread 1 argb 0 4096
+if lt galen 0
 ret 1
 end
-if eq alen 4
+if eq galen 4
 if eq get argb 1 111
-mode = uint 1
+gmode = uint 1
 end
 end
-if eq alen 3
+if eq galen 3
 if eq get argb 0 97
-mode = uint 2
+gmode = uint 2
 end
 end
-if eq alen 7
+if eq galen 7
 if eq get argb 0 112
-mode = uint 3
+gmode = uint 3
 end
 end
 end
-if eq mode 1
+if eq gmode 1
 if gt argcnt 2
-alen = argread 2 numb 0 4096
-if lt alen 0
+galen = argread 2 numb 0 4096
+if lt galen 0
 ret 1
 end
-j = ulong 0
-while lt j ulong alen bound 4096
-tgt = add mul tgt 10 ulong sub get numb j 48
-j = add j 1
+gj = ulong 0
+while lt gj ulong galen bound 4096
+gtgt = add mul gtgt 10 ulong sub get numb gj 48
+gj = add gj 1
 end
 end
 end
-ndata = ulong 0
-while lt ndata len inp bound 100
-alen = read 0 inp ndata sub len inp ndata
-if lt alen 0
+gndata = ulong 0
+while lt gndata len inp bound 100
+galen = read 0 inp gndata sub len inp gndata
+if lt galen 0
 ret 1
 end
-if eq alen 0
+if eq galen 0
 break
 end
-ndata = add ndata ulong alen
+gndata = add gndata ulong galen
 end
-i = ulong 0
-start = ulong 0
-j = ulong 0
-k = ulong 0
-idval = ulong 0
-spcnt = ulong 0
-donepos = ulong 0
-dch = uchar 48
-c = uchar 10
-while le i ndata bound 70000
-c = uchar 10
-if lt i ndata
-c = get inp i
+gi = ulong 0
+gstart = ulong 0
+gj = ulong 0
+gk = ulong 0
+gid = ulong 0
+gsp = ulong 0
+gdone = ulong 0
+gdch = uchar 48
+gc = uchar 10
+while le gi gndata bound 70000
+gc = uchar 10
+if lt gi gndata
+gc = get inp gi
 end
-if eq c 10
-if lt start i
-total = add total 1
-j = start
-idval = ulong 0
-spcnt = ulong 0
-donepos = start
-dch = uchar 48
-k = j
-while lt k i bound 5000
-c = get inp k
-if eq c 32
-spcnt = add spcnt 1
-if eq spcnt 2
-donepos = add k 1
-end
-end
-if eq spcnt 0
-idval = add mul idval 10 ulong sub c 48
-end
-k = add k 1
-end
-if lt donepos i
-dch = get inp donepos
-end
-if eq mode 1
-if eq idval tgt
-if lt donepos i
-put inp donepos uchar 49
+if eq gc 10
+if lt gstart gi
+gtotal = add gtotal 1
+gj = gstart
+gid = ulong 0
+gsp = ulong 0
+gdone = gstart
+gdch = uchar 48
+gk = gj
+while lt gk gi bound 5000
+gc = get inp gk
+if eq gc 32
+gsp = add gsp 1
+if eq gsp 2
+gdone = add gk 1
 end
 end
+if eq gsp 0
+gid = add mul gid 10 ulong sub gc 48
 end
-if eq mode 3
-if ne dch 49
-j = sub i start
-alen = write 1 inp start j
-if lt alen 0
+gk = add gk 1
+end
+if lt gdone gi
+gdch = get inp gdone
+end
+if eq gmode 1
+if eq gid gtgt
+if lt gdone gi
+put inp gdone uchar 49
+end
+end
+end
+if eq gmode 3
+if ne gdch 49
+gj = sub gi gstart
+galen = write 1 inp gstart gj
+if lt galen 0
 ret 1
 end
-alen = write 1 nl 0 len nl
-if lt alen 0
+galen = write 1 nl 0 len nl
+if lt galen 0
 ret 1
 end
 end
 end
 end
-if eq i ndata
+if eq gi gndata
 break
 end
-start = add i 1
+gstart = add gi 1
 end
-i = add i 1
+gi = add gi 1
 end
-if ne mode 3
-if eq mode 2
-if lt 0 ndata
-c = get inp sub ndata 1
-if ne c 10
-alen = write 1 nl 0 len nl
-if lt alen 0
+if ne gmode 3
+if eq gmode 2
+if lt 0 gndata
+gc = get inp sub gndata 1
+if ne gc 10
+galen = write 1 nl 0 len nl
+if lt galen 0
 ret 1
 end
 end
 end
 end
-alen = write 1 inp 0 ndata
-if lt alen 0
+galen = write 1 inp 0 gndata
+if lt galen 0
 ret 1
 end
 end
-if eq mode 2
-j = ulong 0
-alen = argread 2 addb j 4096
-if lt alen 0
+if eq gmode 2
+gj = ulong 0
+galen = argread 2 addb gj 4096
+if lt galen 0
 ret 1
 end
-j = add j ulong alen
-put addb j uchar 32
-j = add j 1
-alen = argread 3 addb j 4096
-if lt alen 0
+gj = add gj ulong galen
+put addb gj uchar 32
+gj = add gj 1
+galen = argread 3 addb gj 4096
+if lt galen 0
 ret 1
 end
-j = add j ulong alen
-put addb j uchar 32
-j = add j 1
-j = ulong 4
-while lt j argcnt bound 64
-if gt j 4
-put addb j uchar 32
-j = add j 1
+gj = add gj ulong galen
+put addb gj uchar 32
+gj = add gj 1
+gj = ulong 4
+while lt gj argcnt bound 64
+if gt gj 4
+put addb gj uchar 32
+gj = add gj 1
 end
-alen = argread j addb j 4096
-if lt alen 0
+galen = argread gj addb gj 4096
+if lt galen 0
 ret 1
 end
-j = add j ulong alen
-j = add j 1
+gj = add gj ulong galen
+gj = add gj 1
 end
-put addb j uchar 10
-j = add j 1
-alen = write 1 addb 0 j
-if lt alen 0
+put addb gj uchar 10
+gj = add gj 1
+galen = write 1 addb 0 gj
+if lt galen 0
 ret 1
 end
-total = add total 1
+gtotal = add gtotal 1
 end
-alen = write 1 totmsg 0 len totmsg
-if lt alen 0
+galen = write 1 totmsg 0 len totmsg
+if lt galen 0
 ret 1
 end
-emit_num total
-alen = write 1 nl 0 len nl
-if lt alen 0
+emit_num gtotal
+galen = write 1 nl 0 len nl
+if lt galen 0
 ret 1
 end
 ret 0
