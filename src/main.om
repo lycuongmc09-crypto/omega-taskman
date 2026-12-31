@@ -44,11 +44,11 @@ if lt w 0
 ret
 end
 end
-fn parse_args to int
+fn parse_args to void
 if gt argcnt int 1
 galen = argread 1 argb 0 4096
 if lt galen long 0
-ret int 1
+ret
 end
 if eq galen long 4
 if eq get argb 1 111
@@ -70,7 +70,7 @@ if eq gmode 1
 if gt argcnt int 2
 galen = argread 2 numb 0 4096
 if lt galen long 0
-ret int 1
+ret
 end
 gj = ulong 0
 while lt gj ulong galen bound 4096
@@ -79,22 +79,22 @@ gj = add gj 1
 end
 end
 end
-ret int 0
+ret
 end
-fn read_all to int
+fn read_all to void
 while lt gndata len inp bound 100
 galen = read 0 inp gndata sub len inp gndata
 if lt galen long 0
-ret int 1
+ret
 end
 if eq galen 0
 break
 end
 gndata = add gndata ulong galen
 end
-ret int 0
+ret
 end
-fn process_line to int
+fn process_line to void
 if lt gstart gi
 gtotal = add gtotal 1
 gj = gstart
@@ -131,29 +131,29 @@ if ne gdch 49
 gj = sub gi gstart
 galen = write 1 inp gstart gj
 if lt galen long 0
-ret int 1
+ret
 end
 galen = write 1 nl 0 len nl
 if lt galen long 0
-ret int 1
+ret
 end
 end
 end
 end
-ret int 0
+ret
 end
-fn do_add to int
+fn do_add to void
 gj = ulong 0
 galen = argread 2 addb gj 4096
 if lt galen long 0
-ret int 1
+ret
 end
 gj = add gj ulong galen
 put addb gj uchar 32
 gj = add gj 1
 galen = argread 3 addb gj 4096
 if lt galen long 0
-ret int 1
+ret
 end
 gj = add gj ulong galen
 put addb gj uchar 32
@@ -166,7 +166,7 @@ gj = add gj 1
 end
 galen = argread gj addb gj 4096
 if lt galen long 0
-ret int 1
+ret
 end
 gj = add gj ulong galen
 gj = add gj 1
@@ -175,33 +175,32 @@ put addb gj uchar 10
 gj = add gj 1
 galen = write 1 addb 0 gj
 if lt galen long 0
-ret int 1
+ret
 end
 gtotal = add gtotal 1
-ret int 0
+ret
 end
-fn print_total to int
+fn print_total to void
 galen = write 1 totmsg 0 len totmsg
 if lt galen long 0
-ret int 1
+ret
 end
 emit_num gtotal
 galen = write 1 nl 0 len nl
 if lt galen long 0
-ret int 1
+ret
 end
-ret int 0
+ret
 end
 fn main to int
-r = int 0
 galen = long 0
 r = parse_args
 if eq r 1
-ret int 1
+ret
 end
 r = read_all
 if eq r 1
-ret int 1
+ret
 end
 gi = ulong 0
 gstart = ulong 0
@@ -213,7 +212,7 @@ end
 if eq gc 10
 r = process_line
 if eq r 1
-ret int 1
+ret
 end
 if eq gi gndata
 break
@@ -229,25 +228,25 @@ gc = get inp sub gndata 1
 if ne gc 10
 galen = write 1 nl 0 len nl
 if lt galen long 0
-ret int 1
+ret
 end
 end
 end
 end
 galen = write 1 inp 0 gndata
 if lt galen long 0
-ret int 1
+ret
 end
 end
 if eq gmode 2
 r = do_add
 if eq r 1
-ret int 1
+ret
 end
 end
 r = print_total
 if eq r 1
-ret int 1
+ret
 end
-ret int 0
+ret
 end
