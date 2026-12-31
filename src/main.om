@@ -45,7 +45,7 @@ ret
 end
 end
 fn parse_args to int
-if gt argcnt 1
+if gt argcnt int 1
 galen = argread 1 argb 0 4096
 if lt galen 0
 ret 1
@@ -67,7 +67,7 @@ end
 end
 end
 if eq gmode 1
-if gt argcnt 2
+if gt argcnt int 2
 galen = argread 2 numb 0 4096
 if lt galen 0
 ret 1
@@ -159,7 +159,7 @@ gj = add gj ulong galen
 put addb gj uchar 32
 gj = add gj 1
 gj = ulong 4
-while lt gj argcnt bound 64
+while lt gj ulong argcnt bound 64
 if gt gj 4
 put addb gj uchar 32
 gj = add gj 1
@@ -193,7 +193,7 @@ end
 ret 0
 end
 fn main to int
-r = ulong 0
+r = int 0
 galen = long 0
 r = parse_args
 if eq r 1
