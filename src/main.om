@@ -43,7 +43,7 @@ gmode = uint 0
 gtgt = ulong 0
 gtotal = ulong 0
 alen = long 0
-if gtgt argcnt 1
+if gt argcnt 1
 alen = argread 1 argb 0 4096
 if lt alen 0
 ret 1
@@ -65,7 +65,7 @@ end
 end
 end
 if eq gmode 1
-if gtgt argcnt 2
+if gt argcnt 2
 alen = argread 2 numb 0 4096
 if lt alen 0
 ret 1
