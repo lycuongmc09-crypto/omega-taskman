@@ -92,7 +92,7 @@ start = ulong 0
 j = ulong 0
 k = ulong 0
 idval = ulong 0
-spaces = ulong 0
+spcnt = ulong 0
 donepos = ulong 0
 dch = uchar 48
 c = uchar 10
@@ -107,19 +107,19 @@ if lt start i
 total = add total 1
 j = start
 idval = ulong 0
-spaces = ulong 0
+spcnt = ulong 0
 donepos = start
 dch = uchar 48
 k = j
 while lt k i bound 5000
 ch = get inp k
 if eq ch 32
-spaces = add spaces 1
-if eq spaces 2
+spcnt = add spcnt 1
+if eq spcnt 2
 donepos = add k 1
 end
 end
-if eq spaces 0
+if eq spcnt 0
 idval = add mul idval 10 ulong sub ch 48
 end
 k = add k 1
