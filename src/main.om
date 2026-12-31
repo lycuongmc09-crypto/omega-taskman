@@ -32,35 +32,33 @@ end
 end
 fn main to int
 mode = uint 0
-nargs = argcnt
-clen = long 0
 tgt = ulong 0
 total = ulong 0
 alen = long 0
 pos = ulong 0
-if gt nargs 1
-clen = argread 1 argb 0 4096
-if lt clen 0
+if gt argcnt 1
+alen = argread 1 argb 0 4096
+if lt alen 0
 ret 1
 end
-if eq clen 4
+if eq alen 4
 if eq get argb 1 111
 mode = uint 1
 end
 end
-if eq clen 3
+if eq alen 3
 if eq get argb 0 97
 mode = uint 2
 end
 end
-if eq clen 7
+if eq alen 7
 if eq get argb 0 112
 mode = uint 3
 end
 end
 end
 if eq mode 1
-if gt nargs 2
+if gt argcnt 2
 alen = argread 2 numb 0 4096
 if lt alen 0
 ret 1
@@ -73,19 +71,16 @@ end
 end
 end
 ndata = ulong 0
-r = long 0
-remcap = ulong 0
 w = long 0
 while lt ndata len inp bound 100
-remcap = sub len inp ndata
-r = read 0 inp ndata remcap
-if lt r 0
+w = read 0 inp ndata sub len inp ndata
+if lt w 0
 ret 1
 end
-if eq r 0
+if eq w 0
 break
 end
-ndata = add ndata ulong r
+ndata = add ndata ulong w
 end
 i = ulong 0
 start = ulong 0
@@ -96,7 +91,6 @@ spcnt = ulong 0
 donepos = ulong 0
 dch = uchar 48
 c = uchar 10
-llen = ulong 0
 while le i ndata bound 70000
 c = uchar 10
 if lt i ndata
@@ -112,15 +106,15 @@ donepos = start
 dch = uchar 48
 k = j
 while lt k i bound 5000
-ch = get inp k
-if eq ch 32
+c = get inp k
+if eq c 32
 spcnt = add spcnt 1
 if eq spcnt 2
 donepos = add k 1
 end
 end
 if eq spcnt 0
-idval = add mul idval 10 ulong sub ch 48
+idval = add mul idval 10 ulong sub c 48
 end
 k = add k 1
 end
@@ -136,8 +130,8 @@ end
 end
 if eq mode 3
 if ne dch 49
-llen = sub i start
-w = write 1 inp start llen
+j = sub i start
+w = write 1 inp start j
 if lt w 0
 ret 1
 end
@@ -158,8 +152,8 @@ end
 if ne mode 3
 if eq mode 2
 if lt 0 ndata
-lastc = get inp sub ndata 1
-if ne lastc 10
+c = get inp sub ndata 1
+if ne c 10
 w = write 1 nl 0 len nl
 if lt w 0
 ret 1
@@ -188,19 +182,18 @@ end
 pos = add pos ulong alen
 put addb pos uchar 32
 pos = add pos 1
-kk = ulong 4
-unargs = ulong nargs
-while lt kk unargs bound 64
-if gt kk 4
+j = ulong 4
+while lt j argcnt bound 64
+if gt j 4
 put addb pos uchar 32
 pos = add pos 1
 end
-alen = argread kk addb pos 4096
+alen = argread j addb pos 4096
 if lt alen 0
 ret 1
 end
 pos = add pos ulong alen
-kk = add kk 1
+j = add j 1
 end
 put addb pos uchar 10
 pos = add pos 1
@@ -221,3 +214,4 @@ ret 1
 end
 ret 0
 end
+
