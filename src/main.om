@@ -196,8 +196,9 @@ j = add j 1
 aidx = add aidx 1
 end
 put addb j uchar 10
-alen = write 1 addb 0 j
 j = add j 1
+alen = write 1 addb 0 j
+if lt alen 0
 ret 1
 end
 total = add total 1
