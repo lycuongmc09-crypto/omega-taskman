@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download omc (Linux x86-64) and checksums
+        run: |
+          curl -fsSL --retry 3 --retry-delay 2 -O https://omegese.com/downloads/latest/omc-linux-x86_64
+          curl -fsSL --retry 3 --retry-delay 2 -O https://omegese.com/downloads/latest/SHA256SUMS.txt
+
+      - name: Verify SHA-256 of omc
+        run: |
+          test "$(grep -c 'omc-linux-x86_64$' SHA256SUMS.txt)" = "1"
+          grep -E 'omc-linux-x86_64$' SHA256SUMS.txt | sha256sum -c -
+
+      - name: Compile src/main.om into taskman
+        run: |
+          chmod +x omc-linux-x86_64
+          ./omc-linux-x86_64 < src/main.om > taskman
+          chmod +x taskman
+
+      - name: Smoke test taskman
+        run: bash scripts/smoke.sh ./taskman
+
+      - name: Upload taskman artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: taskman
+          path: taskman
