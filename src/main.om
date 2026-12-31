@@ -43,16 +43,19 @@ end
 if eq alen 4
 if eq get argb 1 111
 gmode = ulong 1
+mark = add mark 1
 end
 end
 if eq alen 3
 if eq get argb 0 97
 gmode = ulong 2
+mark = add mark 2
 end
 end
 if eq alen 7
 if eq get argb 0 112
 gmode = ulong 3
+mark = add mark 3
 end
 end
 end
