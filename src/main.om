@@ -39,7 +39,7 @@ ret
 end
 end
 fn main to int
-gmode = uint 0
+gmode = ulong 0
 gtgt = ulong 0
 gtotal = ulong 0
 alen = long 0
@@ -50,17 +50,17 @@ ret 1
 end
 if eq alen 4
 if eq get argb 1 111
-gmode = uint 1
+gmode = ulong 1
 end
 end
 if eq alen 3
 if eq get argb 0 97
-gmode = uint 2
+gmode = ulong 2
 end
 end
 if eq alen 7
 if eq get argb 0 112
-gmode = uint 3
+gmode = ulong 3
 end
 end
 end
