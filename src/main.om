@@ -1,5 +1,5 @@
-om2
 target x86linux
+om2
 note omega-taskman: stdin -> stdout filter task manager
 note input line format: <id> <prio> <done 0|1> <title...>
 note commands in argv[1]: list (default) | pending | done <id> | add <id> <prio> <title...>
