@@ -20,8 +20,8 @@ global gk ulong 0
 global gid ulong 0
 global gsp ulong 0
 global gdone ulong 0
-global gdch uchar 48
-global gc uchar 10
+global gdch uchar 0
+global gc uchar 0
 global galen long 0
 fn emit_num n ulong to void
 buf = new uchar 24 0
@@ -195,11 +195,11 @@ end
 fn main to int
 r = ulong 0
 galen = long 0
-r = ulong parse_args
+r = parse_args
 if eq r 1
 ret 1
 end
-r = ulong read_all
+r = read_all
 if eq r 1
 ret 1
 end
@@ -211,7 +211,7 @@ if lt gi gndata
 gc = get inp gi
 end
 if eq gc 10
-r = ulong process_line
+r = process_line
 if eq r 1
 ret 1
 end
@@ -240,12 +240,12 @@ ret 1
 end
 end
 if eq gmode 2
-r = ulong do_add
+r = do_add
 if eq r 1
 ret 1
 end
 end
-r = ulong print_total
+r = print_total
 if eq r 1
 ret 1
 end
