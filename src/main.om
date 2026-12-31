@@ -35,7 +35,6 @@ mode = uint 0
 tgt = ulong 0
 total = ulong 0
 alen = long 0
-pos = ulong 0
 if gt argcnt 1
 alen = argread 1 argb 0 4096
 if lt alen 0
@@ -71,16 +70,15 @@ end
 end
 end
 ndata = ulong 0
-w = long 0
 while lt ndata len inp bound 100
-w = read 0 inp ndata sub len inp ndata
-if lt w 0
+alen = read 0 inp ndata sub len inp ndata
+if lt alen 0
 ret 1
 end
-if eq w 0
+if eq alen 0
 break
 end
-ndata = add ndata ulong w
+ndata = add ndata ulong alen
 end
 i = ulong 0
 start = ulong 0
@@ -131,12 +129,12 @@ end
 if eq mode 3
 if ne dch 49
 j = sub i start
-w = write 1 inp start j
-if lt w 0
+alen = write 1 inp start j
+if lt alen 0
 ret 1
 end
-w = write 1 nl 0 len nl
-if lt w 0
+alen = write 1 nl 0 len nl
+if lt alen 0
 ret 1
 end
 end
@@ -154,62 +152,62 @@ if eq mode 2
 if lt 0 ndata
 c = get inp sub ndata 1
 if ne c 10
-w = write 1 nl 0 len nl
-if lt w 0
+alen = write 1 nl 0 len nl
+if lt alen 0
 ret 1
 end
 end
 end
 end
-w = write 1 inp 0 ndata
-if lt w 0
+alen = write 1 inp 0 ndata
+if lt alen 0
 ret 1
 end
 end
 if eq mode 2
-pos = ulong 0
-alen = argread 2 addb pos 4096
+j = ulong 0
+alen = argread 2 addb j 4096
 if lt alen 0
 ret 1
 end
-pos = add pos ulong alen
-put addb pos uchar 32
-pos = add pos 1
-alen = argread 3 addb pos 4096
+j = add j ulong alen
+put addb j uchar 32
+j = add j 1
+alen = argread 3 addb j 4096
 if lt alen 0
 ret 1
 end
-pos = add pos ulong alen
-put addb pos uchar 32
-pos = add pos 1
+j = add j ulong alen
+put addb j uchar 32
+j = add j 1
 j = ulong 4
 while lt j argcnt bound 64
 if gt j 4
-put addb pos uchar 32
-pos = add pos 1
+put addb j uchar 32
+j = add j 1
 end
-alen = argread j addb pos 4096
+alen = argread j addb j 4096
 if lt alen 0
 ret 1
 end
-pos = add pos ulong alen
+j = add j ulong alen
 j = add j 1
 end
-put addb pos uchar 10
-pos = add pos 1
-w = write 1 addb 0 pos
-if lt w 0
+put addb j uchar 10
+j = add j 1
+alen = write 1 addb 0 j
+if lt alen 0
 ret 1
 end
 total = add total 1
 end
-w = write 1 totmsg 0 len totmsg
-if lt w 0
+alen = write 1 totmsg 0 len totmsg
+if lt alen 0
 ret 1
 end
 emit_num total
-w = write 1 nl 0 len nl
-if lt w 0
+alen = write 1 nl 0 len nl
+if lt alen 0
 ret 1
 end
 ret 0
