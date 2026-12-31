@@ -44,7 +44,7 @@ if lt w 0
 ret
 end
 end
-fn parseargs to void
+fn parseargs dummy int to void
 if gt argcnt int 1
 galen = argread 1 argb 0 4096
 if lt galen long 0
@@ -81,7 +81,7 @@ end
 end
 ret
 end
-fn readall to void
+fn readall dummy int to void
 while lt gndata len inp bound 100
 galen = read 0 inp gndata sub len inp gndata
 if lt galen long 0
@@ -94,7 +94,7 @@ gndata = add gndata ulong galen
 end
 ret
 end
-fn processline to void
+fn processline dummy int to void
 if lt gstart gi
 gtotal = add gtotal 1
 gj = gstart
@@ -142,7 +142,7 @@ end
 end
 ret
 end
-fn doadd to void
+fn doadd dummy int to void
 gj = ulong 0
 galen = argread 2 addb gj 4096
 if lt galen long 0
@@ -180,7 +180,7 @@ end
 gtotal = add gtotal 1
 ret
 end
-fn printtotal to void
+fn printtotal dummy int to void
 galen = write 1 totmsg 0 len totmsg
 if lt galen long 0
 ret
@@ -194,11 +194,11 @@ ret
 end
 fn main to int
 galen = long 0
-r = parseargs
+r = parseargs int 0
 if eq r 1
 ret
 end
-r = readall
+r = readall int 0
 if eq r 1
 ret
 end
@@ -210,7 +210,7 @@ if lt gi gndata
 gc = get inp gi
 end
 if eq gc 10
-r = processline
+r = processline int 0
 if eq r 1
 ret
 end
@@ -239,12 +239,12 @@ ret
 end
 end
 if eq gmode 2
-r = doadd
+r = doadd int 0
 if eq r 1
 ret
 end
 end
-r = printtotal
+r = printtotal int 0
 if eq r 1
 ret
 end
