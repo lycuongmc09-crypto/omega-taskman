@@ -182,7 +182,7 @@ j = add j ulong alen
 put addb j uchar 32
 j = add j 1
 j = ulong 4
-while lt j argcnt bound 64
+while lt j ulong argcnt bound 64
 if gt j 4
 put addb j uchar 32
 j = add j 1
