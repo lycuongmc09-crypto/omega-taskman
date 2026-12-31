@@ -1,10 +1,215 @@
-C:/Users/Admin/AppData/Roaming/npm/node_modules/sqz-cli/bin/sqz.exe : The term 
-'C:/Users/Admin/AppData/Roaming/npm/node_modules/sqz-cli/bin/sqz.exe' is not recognized as the name of a cmdlet, 
-function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the 
-path is correct and try again.
-At line:2 char:41
-+ ... n.om 2>&1 | C:/Users/Admin/AppData/Roaming/npm/node_modules/sqz-cli/b ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : ObjectNotFound: (C:/Users/Admin/...cli/bin/sqz.exe:String) [], CommandNotFoundException
-    + FullyQualifiedErrorId : CommandNotFoundException
- 
+target x86linux
+note omega-taskman: stdin -> stdout filter task manager
+note input line format: <id> <prio> <done 0|1> <title...>
+note commands in argv[1]: list (default) | pending | done <id> | add <id> <prio> <title...>
+note output: transformed lines then "Total: <n>"
+text nl "\n"
+text totmsg "Total: "
+global inp uchar 65536
+global argb uchar 4096
+global numb uchar 4096
+global addb uchar 4096
+fn emit_num n ulong to void
+buf = new uchar 24 0
+pos = ulong 24
+x = n
+d = ulong 0
+w = long 0
+while lt 0 pos bound 24
+d = rem x 10
+pos = sub pos 1
+put buf pos uchar add d 48
+x = div x 10
+if eq x 0
+break
+end
+end
+cnt = sub len buf pos
+w = write 1 buf pos cnt
+if lt w 0
+ret
+end
+end
+fn main to int
+mode = uint 0
+tgt = ulong 0
+total = ulong 0
+alen = long 0
+if gt argcnt 1
+alen = argread 1 argb 0 4096
+if lt alen 0
+ret 1
+end
+if eq alen 4
+if eq get argb 1 111
+mode = uint 1
+end
+end
+if eq alen 3
+if eq get argb 0 97
+mode = uint 2
+end
+end
+if eq alen 7
+if eq get argb 0 112
+mode = uint 3
+end
+end
+end
+if eq mode 1
+if gt argcnt 2
+alen = argread 2 numb 0 4096
+if lt alen 0
+ret 1
+end
+j = ulong 0
+while lt j ulong alen bound 4096
+tgt = add mul tgt 10 ulong sub get numb j 48
+j = add j 1
+end
+end
+end
+ndata = ulong 0
+while lt ndata len inp bound 100
+alen = read 0 inp ndata sub len inp ndata
+if lt alen 0
+ret 1
+end
+if eq alen 0
+break
+end
+ndata = add ndata ulong alen
+end
+i = ulong 0
+start = ulong 0
+j = ulong 0
+k = ulong 0
+idval = ulong 0
+spcnt = ulong 0
+donepos = ulong 0
+dch = uchar 48
+c = uchar 10
+while le i ndata bound 70000
+c = uchar 10
+if lt i ndata
+c = get inp i
+end
+if eq c 10
+if lt start i
+total = add total 1
+j = start
+idval = ulong 0
+spcnt = ulong 0
+donepos = start
+dch = uchar 48
+k = j
+while lt k i bound 5000
+c = get inp k
+if eq c 32
+spcnt = add spcnt 1
+if eq spcnt 2
+donepos = add k 1
+end
+end
+if eq spcnt 0
+idval = add mul idval 10 ulong sub c 48
+end
+k = add k 1
+end
+if lt donepos i
+dch = get inp donepos
+end
+if eq mode 1
+if eq idval tgt
+if lt donepos i
+put inp donepos uchar 49
+end
+end
+end
+if eq mode 3
+if ne dch 49
+j = sub i start
+alen = write 1 inp start j
+if lt alen 0
+ret 1
+end
+alen = write 1 nl 0 len nl
+if lt alen 0
+ret 1
+end
+end
+end
+end
+if eq i ndata
+break
+end
+start = add i 1
+end
+i = add i 1
+end
+if ne mode 3
+if eq mode 2
+if lt 0 ndata
+c = get inp sub ndata 1
+if ne c 10
+alen = write 1 nl 0 len nl
+if lt alen 0
+ret 1
+end
+end
+end
+end
+alen = write 1 inp 0 ndata
+if lt alen 0
+ret 1
+end
+end
+if eq mode 2
+j = ulong 0
+alen = argread 2 addb j 4096
+if lt alen 0
+ret 1
+end
+j = add j ulong alen
+put addb j uchar 32
+j = add j 1
+alen = argread 3 addb j 4096
+if lt alen 0
+ret 1
+end
+j = add j ulong alen
+put addb j uchar 32
+j = add j 1
+j = ulong 4
+while lt j argcnt bound 64
+if gt j 4
+put addb j uchar 32
+j = add j 1
+end
+alen = argread j addb j 4096
+if lt alen 0
+ret 1
+end
+j = add j ulong alen
+j = add j 1
+end
+put addb j uchar 10
+j = add j 1
+alen = write 1 addb 0 j
+if lt alen 0
+ret 1
+end
+total = add total 1
+end
+alen = write 1 totmsg 0 len totmsg
+if lt alen 0
+ret 1
+end
+emit_num total
+alen = write 1 nl 0 len nl
+if lt alen 0
+ret 1
+end
+ret 0
+end
+
