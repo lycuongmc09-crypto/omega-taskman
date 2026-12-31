@@ -9,20 +9,20 @@ global inp uchar 65536
 global argb uchar 4096
 global numb uchar 4096
 global addb uchar 4096
-global gmode ulong 0
-global gtgt ulong 0
-global gtotal ulong 0
-global gndata ulong 0
-global gi ulong 0
-global gstart ulong 0
-global gj ulong 0
-global gk ulong 0
-global gid ulong 0
-global gsp ulong 0
-global gdone ulong 0
-global gdch uchar 0
-global gc uchar 0
-global galen long 0
+global gmode ulong 8
+global gtgt ulong 8
+global gtotal ulong 8
+global gndata ulong 8
+global gi ulong 8
+global gstart ulong 8
+global gj ulong 8
+global gk ulong 8
+global gid ulong 8
+global gsp ulong 8
+global gdone ulong 8
+global gdch uchar 1
+global gc uchar 1
+global galen long 8
 fn emit_num n ulong to void
 buf = new uchar 24 0
 pos = ulong 24
