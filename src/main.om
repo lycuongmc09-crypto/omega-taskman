@@ -181,19 +181,19 @@ end
 j = add j ulong alen
 put addb j uchar 32
 j = add j 1
-j = ulong 4
-while lt j ulong argcnt bound 64
-if gt j 4
+aidx = ulong 4
+while lt aidx ulong argcnt bound 64
+if gt aidx 4
 put addb j uchar 32
 j = add j 1
 end
-alen = argread j addb j 4096
+alen = argread aidx addb j 4096
 if lt alen 0
 ret 1
 end
 j = add j ulong alen
 j = add j 1
-end
+aidx = add aidx 1
 put addb j uchar 10
 j = add j 1
 alen = write 1 addb 0 j
