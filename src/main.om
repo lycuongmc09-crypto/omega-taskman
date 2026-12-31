@@ -42,21 +42,21 @@ ret 1
 end
 if eq alen 4
 if eq get argb 1 111
-mode = uint 1
+gmode = ulong 1
 end
 end
 if eq alen 3
 if eq get argb 0 97
-mode = uint 2
+gmode = ulong 2
 end
 end
 if eq alen 7
 if eq get argb 0 112
-mode = uint 3
+gmode = ulong 3
 end
 end
 end
-if eq mode 1
+if eq gmode 1
 if gt argcnt 2
 alen = argread 2 numb 0 4096
 if lt alen 0
@@ -64,7 +64,7 @@ ret 1
 end
 j = ulong 0
 while lt j ulong alen bound 4096
-tgt = add mul tgt 10 ulong sub get numb j 48
+gtgt = add mul gtgt 10 ulong sub get numb j 48
 j = add j 1
 end
 end
@@ -96,7 +96,7 @@ c = get inp i
 end
 if eq c 10
 if lt start i
-total = add total 1
+gtotal = add gtotal 1
 j = start
 idval = ulong 0
 spcnt = ulong 0
@@ -119,14 +119,14 @@ end
 if lt donepos i
 dch = get inp donepos
 end
-if eq mode 1
-if eq idval tgt
+if eq gmode 1
+if eq idval gtgt
 if lt donepos i
 put inp donepos uchar 49
 end
 end
 end
-if eq mode 3
+if eq gmode 3
 if ne dch 49
 j = sub i start
 alen = write 1 inp start j
@@ -147,8 +147,8 @@ start = add i 1
 end
 i = add i 1
 end
-if ne mode 3
-if eq mode 2
+if ne gmode 3
+if eq gmode 2
 if lt 0 ndata
 c = get inp sub ndata 1
 if ne c 10
@@ -164,7 +164,7 @@ if lt alen 0
 ret 1
 end
 end
-if eq mode 2
+if eq gmode 2
 j = ulong 0
 alen = argread 2 addb j 4096
 if lt alen 0
@@ -199,13 +199,13 @@ alen = write 1 addb 0 j
 if lt alen 0
 ret 1
 end
-total = add total 1
+gtotal = add gtotal 1
 end
 alen = write 1 totmsg 0 len totmsg
 if lt alen 0
 ret 1
 end
-emit_num total
+emit_num gtotal
 alen = write 1 nl 0 len nl
 if lt alen 0
 ret 1
