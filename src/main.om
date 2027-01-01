@@ -173,7 +173,7 @@ end
 end
 if eq mode 2
 j = ulong 0
-alen = argread 2 addb j 4096
+alen = argread 2 addb j sub ulong 4096 j
 if lt alen 0
 ret 1
 end
@@ -181,7 +181,7 @@ j = add j ulong alen
 put addb j uchar 32
 j = add j 1
 w2 = write 2 m1 0 len m1
-alen = argread 3 addb j 4096
+alen = argread 3 addb j sub ulong 4096 j
 if lt alen 0
 ret 1
 end
@@ -192,7 +192,7 @@ w2 = write 2 m2 0 len m2
 if gt argcnt 4
 put addb j uchar 32
 j = add j 1
-alen = argread 4 addb j 4096
+alen = argread 4 addb j sub ulong 4096 j
 if lt alen long 0
 ret 1
 end
@@ -201,7 +201,7 @@ end
 if gt argcnt 5
 put addb j uchar 32
 j = add j 1
-alen = argread 5 addb j 4096
+alen = argread 5 addb j sub ulong 4096 j
 if lt alen long 0
 ret 1
 end
@@ -210,7 +210,7 @@ end
 if gt argcnt 6
 put addb j uchar 32
 j = add j 1
-alen = argread 6 addb j 4096
+alen = argread 6 addb j sub ulong 4096 j
 if lt alen long 0
 ret 1
 end
@@ -219,7 +219,7 @@ end
 if gt argcnt 7
 put addb j uchar 32
 j = add j 1
-alen = argread 7 addb j 4096
+alen = argread 7 addb j sub ulong 4096 j
 if lt alen long 0
 ret 1
 end
