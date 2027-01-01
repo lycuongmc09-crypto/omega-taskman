@@ -181,7 +181,7 @@ end
 j = add j ulong alen
 put addb j uchar 32
 j = add j 1
-if gt argcnt int 4
+if gt argcnt 4
 put addb j uchar 32
 j = add j 1
 alen = argread 4 addb j 4096
@@ -190,7 +190,7 @@ ret 1
 end
 j = add j ulong alen
 end
-if gt argcnt int 5
+if gt argcnt 5
 put addb j uchar 32
 j = add j 1
 alen = argread 5 addb j 4096
@@ -199,7 +199,7 @@ ret 1
 end
 j = add j ulong alen
 end
-if gt argcnt int 6
+if gt argcnt 6
 put addb j uchar 32
 j = add j 1
 alen = argread 6 addb j 4096
@@ -208,7 +208,7 @@ ret 1
 end
 j = add j ulong alen
 end
-if gt argcnt int 7
+if gt argcnt 7
 put addb j uchar 32
 j = add j 1
 alen = argread 7 addb j 4096
