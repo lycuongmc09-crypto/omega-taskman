@@ -6,6 +6,11 @@ note commands in argv[1]: list (default) | pending | done <id> | add <id> <prio>
 note output: transformed lines then "Total: <n>"
 text nl "\n"
 text totmsg "Total: "
+text m1 "MARK1\n"
+text m2 "MARK2\n"
+text m3 "MARK3\n"
+text m4 "MARK4\n"
+text m5 "MARK5\n"
 global inp uchar 65536
 global argb uchar 4096
 global numb uchar 4096
@@ -32,6 +37,7 @@ ret
 end
 end
 fn main to int
+w2 = long 0
 mode = uint 0
 tgt = ulong 0
 total = ulong 0
@@ -174,6 +180,7 @@ end
 j = add j ulong alen
 put addb j uchar 32
 j = add j 1
+w2 = write 2 m1 0 len m1
 alen = argread 3 addb j 4096
 if lt alen 0
 ret 1
@@ -181,6 +188,7 @@ end
 j = add j ulong alen
 put addb j uchar 32
 j = add j 1
+w2 = write 2 m2 0 len m2
 if gt argcnt 4
 put addb j uchar 32
 j = add j 1
@@ -218,14 +226,17 @@ end
 j = add j ulong alen
 j = add j 1
 end
+w2 = write 2 m3 0 len m3
 put addb j uchar 10
 j = add j 1
+w2 = write 2 m4 0 len m4
 alen = write 1 addb 0 j
 if lt alen 0
 ret 1
 end
 total = add total 1
 end
+w2 = write 2 m5 0 len m5
 alen = write 1 totmsg 0 len totmsg
 if lt alen 0
 ret 1
